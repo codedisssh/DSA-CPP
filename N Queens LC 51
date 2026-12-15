@@ -1,0 +1,51 @@
+
+class Solution {
+    vector<vector<string>> ans;
+    vector<bool> col, diagonal1, diagonal2;
+
+    void backtrack(vector<string>& board, int row, int n) {
+
+    
+        if (row == n) {
+            ans.push_back(board);
+            return;
+        }
+        for (int c = 0; c < n; c++) {
+
+            int d1 = row - c + n - 1;
+            int d2 = row + c;
+
+            if (col[c] || diagonal1[d1] || diagonal2[d2])
+                continue;
+
+            board[row][c] = 'Q';
+            col[c] = true;
+            diagonal1[d1] = true;
+            diagonal2[d2] = true;
+
+            
+            backtrack(board, row + 1, n);
+
+            board[row][c] = '.';
+            col[c] = false;
+            diagonal1[d1] = false;
+            diagonal2[d2] = false;
+        }
+    }
+
+public:
+    vector<vector<string>> solveNQueens(int n) {
+
+        ans.clear();
+
+        vector<string> board(n, string(n, '.'));
+
+        col.assign(n, false);
+        diagonal1.assign(2 * n - 1, false);
+        diagonal2.assign(2 * n - 1, false);
+
+        backtrack(board, 0, n);
+
+        return ans;
+    }
+};
